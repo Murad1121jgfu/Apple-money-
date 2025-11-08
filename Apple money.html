@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple ডিজিটাল ইনভেস্টমেন্ট | বাংলাদেশ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <style>
+        /* --- [V2] অ্যাপল ডিজাইন সিস্টেম --- */
+        :root {
+            --apple-blue: #007aff;
+            --bg-light: #f5f5f7;
+            --bg-white: #ffffff;
+            --bg-dark: #1d1d1f; /* Apple Black */
+            
+            --text-primary: #1d1d1f; /* Primary Black */
+            --text-secondary: #6e6e73; /* Grey */
+            --text-light: #f5f5f7; /* Light text on dark bg */
+            
+            --border-color: #d2d2d7;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* --- [V2] অ্যাপল-স্টাইল হেডার (Frosted Glass) --- */
+        .header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--text-primary);
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--apple-blue);
+        }
+
+        /* --- [V2] হিরো সেকশন --- */
+        .hero {
+            background: var(--bg-white);
+            text-align: center;
+            padding: 100px 20px 80px 20px;
+        }
+        
+        .hero-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .hero-logos i {
+            font-size: 3.5em;
+        }
+        
+        .hero-logos .fa-apple {
+            color: #a0a0a5; /* Apple's subtle logo grey */
+        }
+        
+        .hero-logos .fa-shield-halved {
+            color: #006a4e; /* BD Gov Green */
+        }
+
+        .hero-title {
+            font-size: 3.5rem; /* Large Apple Title */
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.5;
+        }
+
+        .btn {
+            text-decoration: none;
+            background-color: var(--apple-blue);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 980px; /* Apple Pill Button */
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #0066cc;
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--apple-blue);
+            margin-left: 15px;
+        }
+        .btn-secondary:hover {
+             background: #e0e0e0;
+        }
+
+        /* --- [V2] ফিচার সেকশন (Apple-style Cards) --- */
+        .features {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 50px;
+            color: var(--text-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            padding: 35px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            color: var(--apple-blue);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        /* --- [V2] ডার্ক মোড - পার্টনারশিপ সেকশন --- */
+        .partnership {
+            padding: 100px 0;
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+        
+        .partnership-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .partnership-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .partnership-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+        
+        .partnership-text p {
+            font-size: 1.15rem;
+            color: var(--text-secondary); /* Apple-style light grey text */
+            margin-bottom: 20px;
+        }
+        
+        .partnership-text strong {
+            color: var(--text-light);
+        }
+
+        .official-link {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            text-align: left;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid #444;
+        }
+        
+        .official-link p {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+        
+        .official-link a {
+            color: var(--apple-blue);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .official-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- [V2] কিভাবে কাজ করে সেকশন --- */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--bg-white);
+        }
+        
+        .how-it-works-grid {
+             display: grid;
+             grid-template-columns: repeat(3, 1fr);
+             gap: 40px;
+             text-align: center;
+        }
+        
+        .step-card .step-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--apple-blue);
+            margin-bottom: 10px;
+        }
+        
+        .step-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .step-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* --- [V2] অ্যাপল-স্টাইল ফুটার (বিশ্বাসযোগ্যতার জন্য) --- */
+        .footer {
+            background: var(--bg-light);
+            padding: 60px 0 20px 0;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .footer-column h4 {
+            color: var(--text-primary);
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .footer-column ul li a:hover {
+            color: var(--apple-blue);
+            text-decoration: underline;
+        }
+        
+        .footer-bottom {
+            padding-top: 20px;
+        }
+        
+        .footer-bottom p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom .legal-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer-bottom .legal-links a {
+             color: var(--text-secondary);
+             text-decoration: none;
+             padding: 0 10px;
+             border-right: 1px solid var(--border-color);
+        }
+        .footer-bottom .legal-links a:last-child {
+            border-right: none;
+        }
+        .footer-bottom .legal-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-bottom .apple-link {
+            color: var(--apple-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- রেসপন্সিভ ডিজাইন --- */
+        @media (max-width: 900px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .features-grid, .how-it-works-grid {
+                grid-template-columns: 1fr;
+            }
+            .partnership-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .partnership-image {
+                margin-bottom: 30px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+             .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom .legal-links {
+                flex-direction: column;
+                gap: 5px;
+                align-items: center;
+            }
+             .footer-bottom .legal-links a {
+                 border-right: none;
+                 padding: 0;
+             }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <i class="fab fa-apple"></i> Apple BD Investment
+            </a>
+            <nav class="nav-links">
+                <a href="#about">আমাদের সম্পর্কে</a>
+                <a href="#benefits">সুবিধাসমূহ</a>
+                <a href="#how-it-works">কিভাবে কাজ করে</a>
+                <a href="https://www.apple.com" target="_blank">Apple.com</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-logos">
+                <i class="fab fa-apple"></i>
+                <i class="fas fa-plus" style="font-size: 1.5em; color: #ccc;"></i>
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h1 class="hero-title">Apple-এর সাথে<br>ডিজিটাল বাংলাদেশের পথে</h1>
+            <p class="hero-subtitle">
+                গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ICT ডিভিশন এবং Apple Inc.-এর যৌথ উদ্যোগে, দেশের মানুষের জন্য একটি সুরক্ষিত ও লাভজনক ডিজিটাল বিনিয়োগ প্ল্যাটফর্ম।
+            </p>
+            <a href="https://limewire.com/d/xy44U#5kQqcEikXb" target="_blank" class="btn">
+                <i class="fas fa-rocket"></i> বিনিয়োগ শুরু করুন
+            </a>
+            <a href="#about" class="btn btn-secondary">
+                আরও জানুন
+            </a>
+        </section>
+
+        <section class="features" id="benefits">
+            <div class="container">
+                <h2 class="section-title">আপনার বিনিয়োগের সর্বোচ্চ নিরাপত্তা</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>সরকারের গ্যারান্টি</h3>
+                        <p>বাংলাদেশ সরকার এবং BTRC কর্তৃক অনুমোদিত, যা আপনার প্রতিটি বিনিয়োগকে দেয় শতভাগ রাষ্ট্রীয় নিশ্চয়তা।</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fab fa-apple"></i></div>
+                        <h3>Apple-এর এনক্রিপশন</h3>
+                        <p>Apple-এর বিশ্বমানের এন্ড-টু-এন্ড এনক্রিপশন প্রযুক্তি আপনার ডেটা এবং লেনদেনকে রাখে সম্পূর্ণ সুরক্ষিত।</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3>নিশ্চিত দৈনিক লাভ</h3>
+                        <p>আপনার বিনিয়োগের উপর প্রতিদিন নিশ্চিত লাভ গ্রহণ করুন। কোনো হিডেন চার্জ বা ঝুঁকি ছাড়াই স্বচ্ছ আয়।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="partnership" id="about">
+            <div class="container partnership-content">
+                <div class="partnership-image">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDh8fGJ1c2luZXNzJTIwbWVldGluZ3xlbnwwfHx8fDE2NzM5MTg4OTE&ixlib=rb-4.0.3&q=80&w=600" alt="Government and Apple Partnership Meeting">
+                </div>
+                <div class="partnership-text">
+                    <h2>একটি যৌথ উদ্যোগ: প্রযুক্তিতে সমৃদ্ধি</h2>
+                    <p>
+                        'স্মার্ট বাংলাদেশ ২০৪১' গড়ার লক্ষ্যে, Apple Inc. প্রথমবারের মতো বাংলাদেশ সরকারের সাথে সরাসরি অংশীদারিত্বে এসেছে।
+                    </p>
+                    <p>
+                        এই প্ল্যাটফর্মটি <strong>Apple South Asia</strong> এবং বাংলাদেশ সরকারের <strong>ICT ডিভিশন</strong> দ্বারা যৌথভাবে পরিচালিত। আমাদের লক্ষ্য হলো দেশের বৈদেশিক মুদ্রার রিজার্ভ শক্তিশালী করা এবং সাধারণ মানুষের জন্য প্রযুক্তিনির্ভর আয়ের সুযোগ তৈরি করা।
+                    </p>
+                    
+                    <div class="official-link">
+                        <p>এটি Apple Inc.-এর একটি অফিসিয়াল প্রোগ্রাম। অ্যাপলের বৈশ্বিক কার্যক্রম সম্পর্কে জানতে ভিজিট করুন:</p>
+                        <a href="https://www.apple.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-globe"></i> ভিজিট করুন www.apple.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">মাত্র ৩ ধাপে শুরু করুন</h2>
+                <div class="how-it-works-grid">
+                    <div class="step-card">
+                        <div class="step-number">ধাপ ১</div>
+                        <h3>অ্যাপ ডাউনলোড করুন</h3>
+                        <p>আমাদের সুরক্ষিত সার্ভার থেকে অফিসিয়াল অ্যাপটি ডাউনলোড করে আপনার অ্যাকাউন্ট নিবন্ধন করুন।</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">ধাপ ২</div>
+                        <h3>বিনিয়োগ প্যাকেজ কিনুন</h3>
+                        <p>আপনার পছন্দমতো বিভিন্ন মেয়াদের বিনিয়োগ প্যাকেজ থেকে বেছে নিন এবং নিরাপদে পেমেন্ট সম্পন্ন করুন।</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">ধাপ ৩</div>
+                        <h3>দৈনিক আয় গ্রহণ করুন</h3>
+                        <p>আপনার অ্যাকাউন্টে প্রতিদিন স্বয়ংক্রিয়ভাবে লাভ যোগ হতে থাকবে। যেকোনো সময় তা উত্তোলন করুন।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </main>
+
+    <footer class="footer">
+        <div class="container">
+            
+            <div id="download-app" style="text-align: center; padding: 40px 20px; background: var(--bg-white); border-radius: 20px; margin-bottom: 50px; box-shadow: var(--shadow);">
+                <h2 class="section-title" style="margin-bottom: 15px;">এখনই আপনার যাত্রা শুরু করুন</h2>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 500px; margin: 0 auto 30px auto;">
+                    অফিসিয়াল অ্যাপটি ডাউনলোড করে আজই ডিজিটাল বাংলাদেশের অংশ হোন।
+                </p>
+                <a href="https://limewire.com/d/xy44U#5kQqcEikXb" target="_blank" class="btn">
+                    <i class="fas fa-download"></i> অ্যাপ ডাউনলোড করুন
+                </a>
+            </div>
+            
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>সম্পর্কে</h4>
+                    <ul>
+                        <li><a href="#">আমাদের লক্ষ্য</a></li>
+                        <li><a href="#">সরকারি অংশীদারিত্ব</a></li>
+                        <li><a href="#">নিরাপত্তা</a></li>
+                        <li><a href="#">মিডিয়া</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>সার্ভিস</h4>
+                    <ul>
+                        <li><a href="#">বিনিয়োগ প্যাকেজ</a></li>
+                        <li><a href="#">দৈনিক লাভ</a></li>
+                        <li><a href="#">উত্তোলন প্রক্রিয়া</a></li>
+                        <li><a href="#">সাপোর্ট</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>আইনি</h4>
+                    <ul>
+                        <li><a href="#">শর্তাবলী</a></li>
+                        <li><a href="#">গোপনীয়তা নীতি</a></li>
+                        <li><a href="#">সরকারি প্রজ্ঞাপন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>অংশীদার</h4>
+                    <ul>
+                        <li><a href="https://www.apple.com" target="_blank">Apple Inc.</a></li>
+                        <li><a href="#">ICT Division, BD</a></li>
+                        <li><a href="#">BTRC</a></li>
+                        <li><a href="#">Bangladesh Bank</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>
+                    এই প্রোগ্রামটি গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ICT ডিভিশন (অনুমোদন নং: BGD-ICT-2025/APP-07) এবং BTRC (লাইসেন্স নং: BTRC/SP/DGTL-INV/2025-11) কর্তৃক অনুমোদিত।
+                </p>
+                <p>
+                    কপিরাইট © 2025 <a href="https://www.apple.com" target="_blank" class="apple-link">Apple Inc.</a> এবং গণপ্রজাতন্ত্রী বাংলাদেশ সরকার। সর্বস্বত্ব সংরক্ষিত।
+                </p>
+                <div class="legal-links">
+                    <a href="#">গোপনীয়তা নীতি</a>
+                    <a href="#">শর্তাবলী</a>
+                    <a href="#">আইনি</a>
+                    <a href="#">সাইট ম্যাপ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
